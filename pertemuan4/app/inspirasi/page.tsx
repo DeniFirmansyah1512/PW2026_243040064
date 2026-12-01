@@ -14,54 +14,50 @@ interface RecipeResponse {
 }
 
 export default async function HalamanInspirasi() {
-  const newLocal = "https://dummyjson.com/recipes?limit=10";
-  const res = await fetch(newLocal, { cache: "no-store" });
+  const endpoint = "https://dummyjson.com/recipes?limit=10";
+  const res = await fetch(endpoint, { cache: "no-store" });
 
   if (!res.ok) {
     throw new Error("Gagal mengambil data resep");
   }
 
   const hasil: RecipeResponse = await res.json();
-  const resep = hasil.recipes;
+  const daftarResep = hasil.recipes;
 
   return (
     <section className="space-y-6">
-      <div className="flex items-end justify-between">
+      <div className="flex items-end justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold text-stone-900">
             Inspirasi Resep Kafe (API Publik Gratis)
           </h1>
           <p className="text-sm text-stone-600">
-            Data diambil langsung di Server Component dari dummyjson.com/
-            recipes.
+            Data diambil langsung di Server Component dari dummyjson.com/recipes.
           </p>
         </div>
         <Link
           href="/"
-          className="text-sm font-semibold underline textstone-800"
+          className="text-sm font-semibold underline text-stone-800"
         >
-          Kembali ke Katalog Menu
+          Kembali ke Katalog Film
         </Link>
       </div>
+
       <div className="grid gap-4 md:grid-cols-2">
-        {resep.map((resep) => (
+        {daftarResep.map((item) => (
           <article
-            key={resep.id}
-            className="rounded-xl border borderstone-200 bg-white p-4 shadow-sm"
+            key={item.id}
+            className="rounded-xl border border-stone-200 bg-white p-4 shadow-sm"
           >
-            <div
-              className="flex items-center justify-between text-xs
-font-semibold text-stone-500"
-            >
-              <span>{resep.cuisine}</span>
-              <span>Rating: {resep.rating}</span>
+            <div className="flex items-center justify-between text-xs font-semibold text-stone-500">
+              <span>{item.cuisine}</span>
+              <span>Rating: {item.rating}</span>
             </div>
-            <h2 className="mt-1 text-base font-bold textstone-900">
-              {resep.name}
+            <h2 className="mt-1 text-base font-bold text-stone-900">
+              {item.name}
             </h2>
             <p className="mt-2 text-xs text-stone-600">
-              Persiapan: {resep.prepTimeMinutes} menit | Level:
-              {resep.difficulty}
+              Persiapan: {item.prepTimeMinutes} menit | Level: {item.difficulty}
             </p>
           </article>
         ))}
