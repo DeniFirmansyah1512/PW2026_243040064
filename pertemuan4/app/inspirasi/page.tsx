@@ -32,7 +32,8 @@ export default async function HalamanInspirasi() {
             Inspirasi Resep Kafe (API Publik Gratis)
           </h1>
           <p className="text-sm text-stone-600">
-            Data diambil langsung di Server Component dari dummyjson.com/recipes.
+            Data diambil langsung di Server Component dari
+            dummyjson.com/recipes.
           </p>
         </div>
         <Link
